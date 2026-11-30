@@ -8,7 +8,7 @@ namespace FASTER.Models
         private const long MaxLogSizeBytes = 10 * 1024 * 1024; // 10 MB
 
         private static readonly string DefaultLogPath = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "FASTER", "faster.log");
 
         private static string _logPath = DefaultLogPath;
