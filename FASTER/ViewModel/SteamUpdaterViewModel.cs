@@ -570,7 +570,7 @@ namespace FASTER.ViewModel
            Logger.Log($"  Requesting download handler for {mod.WorkshopId}");
            Parameters.AppendOutput($"\n    Attempting to start download of item {mod.WorkshopId}... ");
 
-           var downloadHandler = await SteamContentClient.GetPublishedFileDataAsync(mod.WorkshopId, manifestId, tokenSource.Token, knownManifest: manifest);
+           var downloadHandler = await SteamContentClient.GetPublishedFileDataAsync(mod.WorkshopId, manifestId, tokenSource.Token, allowLegacyDownloadHandler: false, knownManifest: manifest);
            Logger.Log($"  Download handler obtained for {mod.WorkshopId}, starting download...");
            await DownloadForMultiple(downloadHandler, mod.Path);
            Logger.Log($"  Download complete for {mod.WorkshopId}");
